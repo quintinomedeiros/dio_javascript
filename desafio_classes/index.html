@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Jogo do Herói</title>
+        <!-- Bootstrap -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Bootstrap Icons -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    </head>
+    <body class="bg-dark text-light">
+
+        <div class="container py-5">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body bg-secondary text-white">
+                    <h1 class="text-center mb-4"><i class="bi bi-controller"></i>
+                        Crie seu Herói</h1>
+
+                    <!-- Formulário -->
+                    <form id="formHeroi" class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Nome do Herói</label>
+                            <input type="text" id="nome" class="form-control"
+                                placeholder="Digite o nome" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Idade</label>
+                            <input type="number" id="idade"
+                                class="form-control"
+                                placeholder="Digite a idade" required>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Tipo de Herói</label>
+                            <select id="tipo" class="form-select" required>
+                                <option value>Selecione...</option>
+                                <option value="Mago" data-icon="bi-magic">Mago
+                                    🧙‍♂️</option>
+                                <option value="Guerreiro"
+                                    data-icon="bi-shield-sword">Guerreiro ⚔️</option>
+                                <option value="Monge"
+                                    data-icon="bi-person-arms-up">Monge 🧘‍♂️</option>
+                                <option value="Ninja" data-icon="bi-lightning">Ninja
+                                    🥷</option>
+
+                            </select>
+                        </div>
+
+                        <div class="col-12 text-center">
+                            <button type="submit"
+                                class="btn btn-primary btn-lg mt-3">
+                                <i class="bi bi-play-fill"></i> Atacar
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Resultado -->
+                    <div id="resultado"
+                        class="alert alert-warning text-dark mt-4 d-none rounded-3 fw-bold"></div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+    const form = document.getElementById("formHeroi");
+        const resultado = document.getElementById("resultado");
+
+        form.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const nome = document.getElementById("nome").value;
+        const idade = document.getElementById("idade").value;
+        const tipo = document.getElementById("tipo").value;
+
+        let ataque = "";
+        let icone = "";
+
+        switch (tipo) {
+            case "Mago": 
+                ataque = "magia"; 
+                icone = '<i class="bi bi-magic"></i>';
+            break;
+            case "Guerreiro": 
+                ataque = "espada"; 
+                icone = '<i class="bi bi-shield-shaded"></i>';
+            break;
+            case "Monge": 
+                ataque = "artes marciais";
+                icone = '<i class="bi bi-person-arms-up"></i>';
+            break;
+            case "Ninja": 
+                ataque = "shuriken";
+                icone = '<i class="bi bi-lightning-charge"></i>';
+            break;
+        }
+
+        resultado.classList.remove("d-none");
+        resultado.innerHTML = `${icone} O herói <strong>${nome}</strong>, que tem <strong>${idade}</strong> anos, é do tipo <strong>${tipo}</strong> e atacou usando <u>${ataque}</u>!`;
+        });
+    </script>
+
+    </body>
+</html>
